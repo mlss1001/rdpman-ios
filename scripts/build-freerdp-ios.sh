@@ -204,9 +204,20 @@ EOF
 # ---------- 5. 组装 XCFramework ----------
 PLATFORMS=("OS64")
 [ "$BUILD_SIM" = "1" ] && PLATFORMS+=("SIMULATORARM64")
+# STAGE_ONLY=openssl 只编 OpenSSL；STAGE_ONLY=freerdp 假定 OpenSSL 已在 $DEPS_DIR 里，只编 FreeRDP+桥；默认全部
+STAGE_ONLY="${STAGE_ONLY:-all}"
 
 for plat in "${PLATFORMS[@]}"; do
-  build_openssl "$plat"
+  if [ "$STAGE_ONLY" != "freerdp" ]; then
+    build_openssl "$plat"
+  fi
+done
+if [ "$STAGE_ONLY" = "openssl" ]; then
+  echo "OpenSSL 阶段完成：$DEPS_DIR/openssl-OS64"
+  exit 0
+fi
+
+for plat in "${PLATFORMS[@]}"; do
   build_freerdp "$plat"
   package_bridge "$plat"
 done

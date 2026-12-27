@@ -4,21 +4,47 @@ on:
   workflow_dispatch:
 
 jobs:
-  # 第一个 job：编 OpenSSL + FreeRDP + RdpBridge → RdpBridge.xcframework（约 7-8 分钟）
-  freerdp:
+  # job 1: OpenSSL（约 2-3 分钟）
+  openssl:
     if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
     runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
-      - name: Build FreeRDP XCFramework
+      - name: Build OpenSSL (ios arm64)
         env:
+          STAGE_ONLY: openssl
           BUILD_SIM: "0"
         run: |
           chmod +x scripts/*.sh
           RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
+      - name: Upload OpenSSL
+        uses: actions/upload-artifact@v4
+        with:
+          name: openssl-ios64
+          path: ${{ runner.temp }}/rdpman-deps/openssl-OS64
+          if-no-files-found: error
 
+  # job 2: FreeRDP + RdpBridge → XCFramework（约 3-5 分钟）
+  freerdp:
+    needs: openssl
+    if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download OpenSSL
+        uses: actions/download-artifact@v4
+        with:
+          name: openssl-ios64
+          path: ${{ runner.temp }}/rdpman-deps/openssl-OS64
+      - name: Build FreeRDP + RdpBridge XCFramework
+        env:
+          STAGE_ONLY: freerdp
+          BUILD_SIM: "0"
+        run: |
+          chmod +x scripts/*.sh
+          RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
       - name: Upload RdpBridge XCFramework
         uses: actions/upload-artifact@v4
         with:
@@ -26,7 +52,7 @@ jobs:
           path: Frameworks
           if-no-files-found: error
 
-  # 第二个 job：链接上面的 XCFramework 编 App → 未签名 IPA（约 4-6 分钟）
+  # job 3: 链接 XCFramework 编 App → 未签名 IPA（约 3-5 分钟）
   app:
     needs: freerdp
     if: ${{ always() && (needs.freerdp.result == 'success' || needs.freerdp.result == 'skipped') }}
@@ -34,27 +60,22 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
       - name: Show Xcode version
         run: xcodebuild -version && swift --version
-
       - name: Validate project (static)
         run: python3 scripts/validate_project.py
-
       - name: Download RdpBridge XCFramework
         if: ${{ needs.freerdp.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: RdpBridge-xcframework
           path: Frameworks
-
       - name: Build unsigned IPA
         env:
           CONFIGURATION: Debug
         run: |
           chmod +x scripts/*.sh
           ./scripts/build-ios.sh --unsigned
-
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
