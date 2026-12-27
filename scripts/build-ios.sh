@@ -89,7 +89,7 @@ if [ "$METHOD" = "unsigned" ]; then
   xcodebuild "${COMMON[@]}" -sdk iphoneos -destination 'generic/platform=iOS' \
     -derivedDataPath "$PROJECT_DIR/build/DerivedData" \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-    "${EXTRA[@]}" build
+    ${EXTRA[@]+"${EXTRA[@]}"} build
   APP="$PROJECT_DIR/build/DerivedData/Build/Products/$CONFIGURATION-iphoneos/RdpMan.app"
   rm -rf "$PROJECT_DIR/build/Payload"
   mkdir -p "$PROJECT_DIR/build/Payload"
@@ -114,7 +114,7 @@ rm -rf "$ARCHIVE"
 xcodebuild "${COMMON[@]}" -sdk iphoneos -destination 'generic/platform=iOS' \
   -archivePath "$ARCHIVE" \
   "DEVELOPMENT_TEAM=$TEAM_ID" \
-  "${EXTRA[@]}" \
+  ${EXTRA[@]+"${EXTRA[@]}"} \
   -allowProvisioningUpdates archive
 
 EXPORT_PLIST="$PROJECT_DIR/build/ExportOptions-$METHOD.plist"

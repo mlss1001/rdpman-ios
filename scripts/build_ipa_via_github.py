@@ -44,6 +44,29 @@ def token():
     return t
 
 
+class NoAuthOnRedirect(urllib.request.HTTPRedirectHandler):
+    """GitHub 的 logs / artifact 下载会 302 到带签名 URL 的对象存储；
+    把 Authorization 头带过去会被对象存储拒绝（401），所以跨主机重定向时去掉它。"""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None:
+            try:
+                items = dict(new.header_items())
+                new.headers = {}
+                new.unredirected_hdrs = {}
+                for k, v in items.items():
+                    if k.lower() in ("authorization", "host"):
+                        continue
+                    new.add_header(k, v)
+            except Exception:
+                pass
+        return new
+
+
+OPENER = urllib.request.build_opener(NoAuthOnRedirect())
+
+
 class GitHub:
     def __init__(self, tok):
         self.tok = tok
@@ -64,7 +87,7 @@ class GitHub:
             hdrs["Content-Type"] = "application/json"
         req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
+            with OPENER.open(req, timeout=120) as resp:
                 payload = resp.read()
                 if raw:
                     return resp.status, payload, dict(resp.headers)
@@ -88,7 +111,7 @@ class GitHub:
             "Accept": "application/vnd.github+json",
             "User-Agent": "rdpman-ios-builder",
         })
-        with urllib.request.urlopen(req, timeout=300) as resp:
+        with OPENER.open(req, timeout=300) as resp:
             return resp.read()
 
 
