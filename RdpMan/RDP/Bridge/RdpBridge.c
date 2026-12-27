@@ -30,6 +30,31 @@
 #include <winpr/synch.h>
 #include <winpr/thread.h>
 
+#if defined(__APPLE__)
+/* iOS 目标构建 winpr 时串口(comm)模块与静态通道加载器未编入相应实现，
+   这里给出弱桩函数以满足链接；本应用不打开串口，且已关闭声音与剪贴板重定向，
+   这些入口在运行时不会被调用到。 */
+PVIRTUALCHANNELENTRY freerdp_channels_load_static_addin_entry(LPCSTR pszName,
+                                                              LPCSTR pszSubsystem,
+                                                              LPCSTR pszType,
+                                                              DWORD dwFlags)
+{
+    return NULL;
+}
+
+BOOL CommDeviceIoControl(HANDLE hDevice, DWORD dwIoControlCode, LPVOID lpInBuffer,
+                         DWORD nInBufferSize, LPVOID lpOutBuffer, DWORD nOutBufferSize,
+                         LPDWORD lpBytesReturned, LPOVERLAPPED lpOverlapped)
+{
+    return FALSE;
+}
+
+int _comm_ioctl_tcsetattr(int fd, int optional_actions, const void* termios_p)
+{
+    return -1;
+}
+#endif
+
 typedef struct rdpm_context {
     rdpContext context;
     rdpm_session* owner;
