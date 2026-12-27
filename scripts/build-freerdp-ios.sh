@@ -37,16 +37,32 @@ need libtool
 mkdir -p "$DEPS_DIR" "$OUT_DIR" "$STAGE"
 
 # ---------- 1. 源码 ----------
-if [ ! -d "$DEPS_DIR/FreeRDP/.git" ]; then
-  log "克隆 FreeRDP $FREERDP_TAG"
-  git clone --depth 1 --branch "$FREERDP_TAG" https://github.com/FreeRDP/FreeRDP.git "$DEPS_DIR/FreeRDP"
-fi
-FREERDP_SRC="$DEPS_DIR/FreeRDP"
+# 用 codeload 的 tag tarball 代替 git clone：体积小、无 .git 历史，且带 --max-time，
+# 不会在 CI 上无期限挂住。
+fetch_src() {
+  local repo="$1" tag="$2" dir="$3"
+  local marker="$dir/.rdpman-src-$tag"
+  if [ -f "$marker" ]; then
+    return 0
+  fi
+  log "下载源码 $repo@$tag → $dir"
+  rm -rf "$dir"
+  mkdir -p "$dir"
+  curl -fsSL --retry 3 --retry-delay 3 --connect-timeout 20 --max-time 420 \
+    "https://codeload.github.com/$repo/tar.gz/refs/tags/$tag" | tar xz -C "$dir" --strip-components=1
+  touch "$marker"
+}
 
+FREERDP_SRC="$DEPS_DIR/FreeRDP"
 OPENSSL_SRC="$DEPS_DIR/openssl"
-if [ "$STAGE_ONLY" != "freerdp" ] && [ ! -d "$DEPS_DIR/openssl/.git" ]; then
-  log "克隆 OpenSSL $OPENSSL_TAG"
-  git clone --depth 1 --branch "$OPENSSL_TAG" https://github.com/openssl/openssl.git "$DEPS_DIR/openssl"
+fetch_src FreeRDP/FreeRDP "$FREERDP_TAG" "$FREERDP_SRC"
+if [ "$STAGE_ONLY" != "freerdp" ]; then
+  fetch_src openssl/openssl "$OPENSSL_TAG" "$OPENSSL_SRC"
+fi
+
+if [ "$STAGE_ONLY" = "clone" ]; then
+  log "源码下载完成（STAGE_ONLY=clone），退出"
+  exit 0
 fi
 
 # ---------- 2. OpenSSL ----------

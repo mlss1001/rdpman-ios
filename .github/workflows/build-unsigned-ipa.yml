@@ -3,26 +3,36 @@ name: build-unsigned-ipa
 on:
   workflow_dispatch:
 
+env:
+  RDPMAN_DEPS: ${{ github.workspace }}/../rdpman-deps
+
 jobs:
-  # job 1: 只编 OpenSSL，产物作为 artifact 交给后续 job
+  # job 1: 下载源码 + 编 OpenSSL，产物作为 artifact 交给后续 job
   openssl:
     if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
     runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Download FreeRDP / OpenSSL sources
+        timeout-minutes: 8
+        env:
+          STAGE_ONLY: clone
+        run: |
+          chmod +x scripts/*.sh
+          RDPMAN_DEPS_DIR="$RDPMAN_DEPS" ./scripts/build-freerdp-ios.sh
       - name: Build OpenSSL for iOS
+        timeout-minutes: 8
         env:
           BUILD_SIM: "0"
           STAGE_ONLY: openssl
         run: |
-          chmod +x scripts/*.sh
-          RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
+          RDPMAN_DEPS_DIR="$RDPMAN_DEPS" ./scripts/build-freerdp-ios.sh
       - name: Upload OpenSSL prefix
         uses: actions/upload-artifact@v4
         with:
           name: rdpman-openssl-ios
-          path: ${{ runner.temp }}/rdpman-deps/openssl-OS64
+          path: ${{ env.RDPMAN_DEPS }}/openssl-OS64
           if-no-files-found: error
 
   # job 2: 克隆 FreeRDP 并做 cmake 配置（Xcode 工程），整个依赖目录传给下一个 job 续编
@@ -37,20 +47,21 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: rdpman-openssl-ios
-          path: ${{ runner.temp }}/rdpman-deps/openssl-OS64
+          path: ${{ env.RDPMAN_DEPS }}/openssl-OS64
       - name: Configure FreeRDP
+        timeout-minutes: 12
         env:
           BUILD_SIM: "0"
           STAGE_ONLY: freerdp
           RDPMAN_CONFIG_ONLY: "1"
         run: |
           chmod +x scripts/*.sh
-          RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
+          RDPMAN_DEPS_DIR="$RDPMAN_DEPS" ./scripts/build-freerdp-ios.sh
       - name: Upload FreeRDP deps
         uses: actions/upload-artifact@v4
         with:
           name: rdpman-freerdp-deps
-          path: ${{ runner.temp }}/rdpman-deps
+          path: ${{ env.RDPMAN_DEPS }}
           if-no-files-found: error
 
   # job 3: 续编 FreeRDP + RdpBridge → XCFramework
@@ -65,15 +76,16 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: rdpman-freerdp-deps
-          path: ${{ runner.temp }}/rdpman-deps
+          path: ${{ env.RDPMAN_DEPS }}
       - name: Build FreeRDP XCFramework
+        timeout-minutes: 12
         env:
           BUILD_SIM: "0"
           STAGE_ONLY: freerdp
           RDPMAN_SKIP_CONFIGURE: "1"
         run: |
           chmod +x scripts/*.sh
-          RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
+          RDPMAN_DEPS_DIR="$RDPMAN_DEPS" ./scripts/build-freerdp-ios.sh
       - name: Upload RdpBridge XCFramework
         uses: actions/upload-artifact@v4
         with:
@@ -100,6 +112,7 @@ jobs:
           name: RdpBridge-xcframework
           path: Frameworks
       - name: Build unsigned IPA
+        timeout-minutes: 12
         env:
           CONFIGURATION: Debug
         run: |
