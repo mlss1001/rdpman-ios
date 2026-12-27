@@ -17,12 +17,14 @@ FREERDP_TAG="${FREERDP_TAG:-3.9.0}"
 OPENSSL_TAG="${OPENSSL_TAG:-openssl-3.0.15}"
 DEPLOYMENT_TARGET="${DEPLOYMENT_TARGET:-16.0}"
 BUILD_SIM="${BUILD_SIM:-1}"
+# STAGE_ONLY=openssl 只编 OpenSSL；STAGE_ONLY=freerdp 假定 OpenSSL 已在 $DEPS_DIR 里，只编 FreeRDP+桥；默认全部
+STAGE_ONLY="${STAGE_ONLY:-all}"
 OUT_DIR="$PROJECT_DIR/Frameworks"
 BRIDGE_SRC="$PROJECT_DIR/RdpMan/RDP/Bridge"
 STAGE="$DEPS_DIR/stage-ios"
 JOBS="$(sysctl -n hw.ncpu 2>/dev/null || echo 4)"
 
-log() { printf '\n=== %s ===\n' "$*"; }
+log() { printf '\n=== [%s] %s ===\n' "$(date +%H:%M:%S)" "$*"; }
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
 need() { command -v "$1" >/dev/null 2>&1 || die "缺少命令 $1"; }
@@ -41,11 +43,11 @@ if [ ! -d "$DEPS_DIR/FreeRDP/.git" ]; then
 fi
 FREERDP_SRC="$DEPS_DIR/FreeRDP"
 
-if [ ! -d "$DEPS_DIR/openssl/.git" ]; then
+OPENSSL_SRC="$DEPS_DIR/openssl"
+if [ "$STAGE_ONLY" != "freerdp" ] && [ ! -d "$DEPS_DIR/openssl/.git" ]; then
   log "克隆 OpenSSL $OPENSSL_TAG"
   git clone --depth 1 --branch "$OPENSSL_TAG" https://github.com/openssl/openssl.git "$DEPS_DIR/openssl"
 fi
-OPENSSL_SRC="$DEPS_DIR/openssl"
 
 # ---------- 2. OpenSSL ----------
 # 平台名 -> (FreeRDP cmake PLATFORM, OpenSSL Configure 目标, sdk, clang arch 参数)
@@ -202,8 +204,6 @@ EOF
 # ---------- 5. 组装 XCFramework ----------
 PLATFORMS=("OS64")
 [ "$BUILD_SIM" = "1" ] && PLATFORMS+=("SIMULATORARM64")
-# STAGE_ONLY=openssl 只编 OpenSSL；STAGE_ONLY=freerdp 假定 OpenSSL 已在 $DEPS_DIR 里，只编 FreeRDP+桥；默认全部
-STAGE_ONLY="${STAGE_ONLY:-all}"
 
 for plat in "${PLATFORMS[@]}"; do
   if [ "$STAGE_ONLY" != "freerdp" ]; then
