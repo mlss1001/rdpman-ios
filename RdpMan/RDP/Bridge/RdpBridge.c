@@ -9,10 +9,13 @@
  * 可能要做少量字段名/常量名调整（见 docs/verification.md）。
  */
 
-#include "RdpBridge.h"
-
+#include <assert.h>
+#include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "RdpBridge.h"
 
 #include <freerdp/config.h>
 #include <freerdp/freerdp.h>
