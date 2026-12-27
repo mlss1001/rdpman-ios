@@ -156,7 +156,6 @@ package_bridge() {
 
   log "编译 RdpBridge.c ($plat)"
   xcrun --sdk "$sdk" clang -arch "$arch" "$minflag" -isysroot "$sysroot" \
-    -fembed-bitcode-marker \
     -I "$BRIDGE_SRC/include" \
     -I "$FREERDP_SRC/include" \
     -I "$FREERDP_SRC/winpr/include" \
