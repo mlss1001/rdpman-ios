@@ -4,43 +4,15 @@ on:
   workflow_dispatch:
 
 jobs:
-  # job 1: OpenSSL（约 2-3 分钟）
-  openssl:
-    if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
-    runs-on: macos-15
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build OpenSSL (ios arm64)
-        env:
-          STAGE_ONLY: openssl
-          BUILD_SIM: "0"
-        run: |
-          chmod +x scripts/*.sh
-          RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
-      - name: Upload OpenSSL
-        uses: actions/upload-artifact@v4
-        with:
-          name: openssl-ios64
-          path: ${{ runner.temp }}/rdpman-deps/openssl-OS64
-          if-no-files-found: error
-
-  # job 2: FreeRDP + RdpBridge → XCFramework（约 3-5 分钟）
+  # job 1: OpenSSL + FreeRDP + RdpBridge → XCFramework
   freerdp:
-    needs: openssl
     if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
     runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Download OpenSSL
-        uses: actions/download-artifact@v4
-        with:
-          name: openssl-ios64
-          path: ${{ runner.temp }}/rdpman-deps/openssl-OS64
-      - name: Build FreeRDP + RdpBridge XCFramework
+      - name: Build FreeRDP XCFramework
         env:
-          STAGE_ONLY: freerdp
           BUILD_SIM: "0"
         run: |
           chmod +x scripts/*.sh
@@ -52,7 +24,7 @@ jobs:
           path: Frameworks
           if-no-files-found: error
 
-  # job 3: 链接 XCFramework 编 App → 未签名 IPA（约 3-5 分钟）
+  # job 2: 链接 XCFramework 编 App → 未签名 IPA
   app:
     needs: freerdp
     if: ${{ always() && (needs.freerdp.result == 'success' || needs.freerdp.result == 'skipped') }}
