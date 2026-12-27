@@ -112,6 +112,11 @@ build_freerdp() {
       return 0
     fi
   fi
+  # RDPMAN_SKIP_CONFIGURE=1: 复用已有的 Xcode 工程目录（跨 job 续编）；
+  # RDPMAN_CONFIG_ONLY=1: 只做 cmake 配置后退出。
+  if [ "${RDPMAN_SKIP_CONFIGURE:-0}" = "1" ] && [ -d "$bdir/FreeRDP.xcodeproj" ]; then
+    log "复用已有 FreeRDP 构建目录（跳过 cmake 配置）"
+  else
   log "配置 FreeRDP $FREERDP_TAG ($plat)"
   rm -rf "$bdir"
   cmake -S "$FREERDP_SRC" -B "$bdir" -G Xcode \
@@ -138,6 +143,12 @@ build_freerdp() {
     -DOPENSSL_SSL_LIBRARY="$openssl_prefix/lib/libssl.a" \
     -DCMAKE_PREFIX_PATH="$openssl_prefix" \
     -DCMAKE_XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET="$DEPLOYMENT_TARGET"
+  fi
+
+  if [ "${RDPMAN_CONFIG_ONLY:-0}" = "1" ]; then
+    log "只配置不编译（RDPMAN_CONFIG_ONLY=1），退出"
+    exit 0
+  fi
 
   log "编译 FreeRDP ($plat)"
   cmake --build "$bdir" --config Debug
