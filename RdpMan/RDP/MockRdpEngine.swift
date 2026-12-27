@@ -147,8 +147,9 @@ final class MockRdpEngine: RdpEngine {
             }
             let glyph = MockRdpEngine.font[Int(code)]
             for row in 0..<5 {
+                let rowBits = glyph[row]
                 for col in 0..<5 {
-                    let bit = (glyph[row] >> (4 - col)) & 1
+                    let bit = (rowBits >> UInt8(4 - col)) & 1
                     if bit == 1 {
                         drawRect(x: cursor + col * scale, y: y + row * scale, w: scale, h: scale, color: (0xE8, 0xEE, 0xF8))
                     }
@@ -158,22 +159,23 @@ final class MockRdpEngine: RdpEngine {
         }
     }
 
-    private static let font: [UInt16] = {
-        var table = [UInt16](repeating: 0x1F, count: 128)
-        table[0x20] = 0b00000_00000_00000_00000_00000
-        table[0x30] = 0b01110_10001_10001_10001_01110
-        table[0x31] = 0b00100_01100_00100_00100_01110
-        table[0x32] = 0b01110_10001_00110_01000_11111
-        table[0x33] = 0b01110_10001_00110_10001_01110
-        table[0x34] = 0b10010_10010_11111_00010_00010
-        table[0x35] = 0b11111_10000_11110_00001_11110
-        table[0x36] = 0b01110_10000_11110_10001_01110
-        table[0x37] = 0b11111_00001_00010_00100_00100
-        table[0x38] = 0b01110_10001_01110_10001_01110
-        table[0x39] = 0b01110_10001_01111_00001_01110
-        table[0x28] = 0b00010_00100_00100_00100_00010
-        table[0x29] = 0b01000_00100_00100_00100_01000
-        table[0x3A] = 0b00000_00100_00000_00100_00000
+    private static let font: [[UInt8]] = {
+        let full: [UInt8] = [0x1F, 0x11, 0x11, 0x11, 0x11]
+        var table = [[UInt8]](repeating: full, count: 128)
+        table[0x20] = [0x00, 0x00, 0x00, 0x00, 0x00]
+        table[0x30] = [0x0E, 0x11, 0x11, 0x11, 0x0E]
+        table[0x31] = [0x04, 0x0C, 0x04, 0x04, 0x0E]
+        table[0x32] = [0x0E, 0x11, 0x06, 0x08, 0x1F]
+        table[0x33] = [0x0E, 0x11, 0x06, 0x11, 0x0E]
+        table[0x34] = [0x12, 0x12, 0x1F, 0x02, 0x02]
+        table[0x35] = [0x1F, 0x10, 0x1E, 0x01, 0x1E]
+        table[0x36] = [0x0E, 0x10, 0x1E, 0x11, 0x0E]
+        table[0x37] = [0x1F, 0x01, 0x02, 0x04, 0x04]
+        table[0x38] = [0x0E, 0x11, 0x0E, 0x11, 0x0E]
+        table[0x39] = [0x0E, 0x11, 0x0F, 0x01, 0x0E]
+        table[0x28] = [0x02, 0x04, 0x04, 0x04, 0x02]
+        table[0x29] = [0x08, 0x04, 0x04, 0x04, 0x08]
+        table[0x3A] = [0x00, 0x04, 0x00, 0x04, 0x00]
         return table
     }()
 }

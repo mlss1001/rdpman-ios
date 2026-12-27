@@ -101,11 +101,13 @@ enum KeyMap {
         let upperA = Int(Character("A").asciiValue ?? 0x41)
         if c >= "a" && c <= "z" {
             let offset = Int(scalar.value) - lowerA
-            return (KeyMap.fromHID(0x04 + offset), false)
+            guard let stroke = KeyMap.fromHID(0x04 + offset) else { return nil }
+            return (stroke, false)
         }
         if c >= "A" && c <= "Z" {
             let offset = Int(scalar.value) - upperA
-            return (KeyMap.fromHID(0x04 + offset), true)
+            guard let stroke = KeyMap.fromHID(0x04 + offset) else { return nil }
+            return (stroke, true)
         }
         let shiftMap: [Character: Character] = [
             "!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6",
@@ -113,7 +115,10 @@ enum KeyMap {
             "{": "[", "}": "]", "|": "\\", ":": ";", "\"": "'", "<": ",",
             ">": ".", "?": "/", "~": "`"
         ]
-        if c == " " { return (KeyMap.fromHID(0x2C), false) }
+        if c == " " {
+            guard let stroke = KeyMap.fromHID(0x2C) else { return nil }
+            return (stroke, false)
+        }
         if let plain = shiftMap[c] {
             let usage = hidUsage(forPlainCharacter: plain)
             if let stroke = KeyMap.fromHID(usage) { return (stroke, true) }

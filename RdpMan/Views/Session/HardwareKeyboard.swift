@@ -33,9 +33,9 @@ final class HardwareKeyboardReader {
     private func attach() {
         keyboard?.keyboardInput?.keyChangedHandler = nil
         keyboard = GCKeyboard.coalesced
-        keyboard?.keyboardInput?.keyChangedHandler = { [weak self] _, key, pressed in
+        keyboard?.keyboardInput?.keyChangedHandler = { [weak self] _, _, keyCode, pressed in
             guard let self = self else { return }
-            guard let stroke = KeyMap.fromHID(Int(key.keyCode.rawValue)) else { return }
+            guard let stroke = KeyMap.fromHID(Int(keyCode.rawValue)) else { return }
             self.onKey?(stroke, pressed)
         }
     }

@@ -52,7 +52,7 @@ final class RdpTouchView: UIView {
     var remoteSize = CGSize(width: 1280, height: 720) {
         didSet {
             if cursor.x >= remoteSize.width || cursor.y >= remoteSize.height || cursor == .zero {
-                cursor = defaultCursor()
+                cursor = defaultCursor
             }
         }
     }
