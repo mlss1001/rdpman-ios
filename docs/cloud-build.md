@@ -35,11 +35,29 @@
 cd F:\AI\C++\3389\app-ios
 set GITHUB_TOKEN=<token>
 py -3 scripts\build_ipa_via_github.py --mock      # 第一轮：确认 Swift 能编译（模拟内核，几分钟）
-py -3 scripts\build_ipa_via_github.py --freerdp   # 第二轮：连 FreeRDP 3.9 一起编（真实 RDP 连接，可能十几到几十分钟）
+py -3 scripts\build_ipa_via_github.py --freerdp   # 第二轮：连 FreeRDP 3.9 一起编（真实 RDP 连接）
 ```
 
 - 脚本会：建仓库（默认 **public**——macOS runner 在公开仓库免费不限分钟；加 `--private` 则私有，macOS 分钟数按 10 倍计费、免费额度约 200 分钟/月）→ 推送 `app-ios` → 触发 `.github/workflows/build-unsigned-ipa.yml` → 等结果 → 失败时打印 xcodebuild 日志尾部 → 成功时把 `RdpMan-1.0-unsigned.ipa` 复制为 `C:\Users\Administrator\Desktop\APP\rdpman-ios.ipa`。
 - 第一次构建可能暴露 Swift / FreeRDP 桥的编译错误（此前从未编译过），看到日志后我会改代码再跑，直到通过。
+
+### 实际跑通后的流水线（2026-12-27）
+
+实际仓库：`mlss1001/rdpman-ios`（public）。工作流 `.github/workflows/build-unsigned-ipa.yml` 拆成 4 个串行 job：
+
+| job | 做什么 | 产物（artifact） |
+|-----|--------|------------------|
+| `openssl` | 用 codeload tarball 下载 FreeRDP 3.9.0 / OpenSSL 3.0.15 源码，`STAGE_ONLY=openssl` 交叉编译 OpenSSL | `rdpman-openssl-ios` |
+| `freerdp-config` | 下载上一步 artifact，`STAGE_ONLY=freerdp RDPMAN_CONFIG_ONLY=1` 只做 cmake 配置（Xcode 生成器） | `rdpman-freerdp-deps` |
+| `freerdp` | 下载依赖目录，`RDPMAN_SKIP_CONFIGURE=1` 续编 FreeRDP + 编 `RdpBridge.c` + 打包 `RdpBridge.xcframework` | `RdpBridge-xcframework` |
+| `app` | 下载 XCFramework，`CONFIGURATION=Release ./scripts/build-ios.sh --unsigned` | `RdpMan-unsigned-ipa` |
+
+关键约束/踩坑：
+
+1. **每个 job 约 15 分钟会被 GitHub 硬取消**（即使写了 `timeout-minutes: 20`），被取消的 job 日志为 404。所以把「OpenSSL + FreeRDP + 桥 + App」拆成上面的 4 个短 job（正常各 1~2 分钟），依赖目录用 artifact 在 job 之间传递；
+2. **`git clone` 曾在 runner 上挂住**，改为 `curl --max-time 420` 拉 codeload tarball（`scripts/build-freerdp-ios.sh` 的 `fetch_src`），失败会快速报错；
+3. `actions/upload-artifact` 不接受带 `..` 的路径，依赖目录放在 `${{ github.workspace }}/deps`（同一仓库下各 job 绝对路径一致，Xcode 工程里的路径才能续用）；
+4. 全流程跑通的运行：run `52114631998`（4 个 job 全部 success），产出约 3.3 MB 的 FreeRDP 内核未签名 IPA。
 
 ### 拿到未签名 IPA 之后（Windows 上装到 iPhone）
 

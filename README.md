@@ -2,13 +2,13 @@
 
 Windows 版 RdpMan（`F:\AI\C++\3389\rdpman`）的 iPhone / iPad 版本：SwiftUI + FreeRDP 内核。
 
-> 本目录在 Windows 上写成，**没有在本机编译或签名**（本机没有 macOS/Xcode）。代码、工程文件、构建脚本、分发说明都在这里；在 Mac 上打开 `RdpMan.xcodeproj` 或运行 `scripts/build-ios.sh` 即可构建。验证情况见 [docs/verification.md](docs/verification.md)。
+> 本目录在 Windows 上写成，本机没有 macOS/Xcode，编译由 GitHub Actions 的 macOS 15 runner 完成（工作流 `.github/workflows/build-unsigned-ipa.yml`，源码仓库 `mlss1001/rdpman-ios`）。**已产出 FreeRDP 内核未签名 IPA**：`C:\Users\Administrator\Desktop\APP\rdpman-ios.ipa`（Release，2.4 MB），需在 Windows 上用 Sideloadly + Apple ID 签名后安装。验证情况见 [docs/verification.md](docs/verification.md)，云端构建流程见 [docs/cloud-build.md](docs/cloud-build.md)。
 
 ## 功能对照
 
 | Windows 版 RdpMan | iOS 版 | 状态 |
 |---|---|---|
-| 服务器列表：电信 IP / 网通 IP / 端口 / 帐号 / 密码 / 到期时间 / 备注 | `ServerItem`；列表显示主机、端口、帐号、线路、到期、备注 | 代码完成，未编译验证 |
+| 服务器列表：电信 IP / 网通 IP / 端口 / 帐号 / 密码 / 到期时间 / 备注 | `ServerItem`；列表显示主机、端口、帐号、线路、到期、备注 | 代码完成，已编译通过 |
 | 增 / 删 / 改、拖动排序 | 添加/编辑表单、左滑编辑/删除、长按菜单、编辑模式拖动 | 代码完成 |
 | 加密本地存储（AES-256-GCM + 启动密码 PBKDF2） | `RdpMan.dat` 同思路：AES-256-GCM；数据密钥在 iOS Keychain；可选启动密码 PBKDF2-SHA256(300000) | 代码完成 |
 | 每秒延时/状态列 | **不做**（按需求去掉，省流量） | 符合要求 |
@@ -70,7 +70,7 @@ chmod +x scripts/*.sh
 
 ## 未完成 / 已知限制
 
-- 没有在本机编译、没产出 IPA（本机 Windows）。
+- 未在真机运行验证（签名需主人自己的 Apple ID）。
 - 剪贴板共享、音频重定向、磁盘驱动器重定向未接入。
 - 画面刷新是 15fps 位图拷贝（CGImage），未做 Metal/硬件 H.264；关闭了 GraphicsPipeline。
 - 证书指纹确认：当前自动忽略服务器证书（`IgnoreCertificate`）。
