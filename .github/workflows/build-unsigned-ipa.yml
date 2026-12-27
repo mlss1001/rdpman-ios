@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  RDPMAN_DEPS: ${{ github.workspace }}/../rdpman-deps
+  RDPMAN_DEPS: ${{ github.workspace }}/deps
 
 jobs:
   # job 1: 下载源码 + 编 OpenSSL，产物作为 artifact 交给后续 job
