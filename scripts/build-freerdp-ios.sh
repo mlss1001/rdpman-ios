@@ -159,7 +159,10 @@ package_bridge() {
     -I "$BRIDGE_SRC/include" \
     -I "$FREERDP_SRC/include" \
     -I "$FREERDP_SRC/winpr/include" \
+    -I "$FREERDP_SRC/winpr/include/winpr" \
     -I "$bdir/include" \
+    -I "$bdir/winpr/include" \
+    -I "$bdir/winpr/include/winpr" \
     -I "$openssl_prefix/include" \
     -c "$BRIDGE_SRC/RdpBridge.c" -o "$out/RdpBridge.o"
 
