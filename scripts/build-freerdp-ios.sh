@@ -99,6 +99,17 @@ build_freerdp() {
   local plat="$1"
   local openssl_prefix="$DEPS_DIR/openssl-$plat"
   local bdir="$DEPS_DIR/freerdp-build-$plat"
+  local list="$DEPS_DIR/freerdp-libs-$plat.txt"
+  if [ -s "$list" ]; then
+    local cached=1
+    while IFS= read -r line; do
+      [ -n "$line" ] && [ -f "$line" ] || cached=0
+    done < "$list"
+    if [ "$cached" = "1" ] && grep -q 'libfreerdp3.a' "$list"; then
+      log "FreeRDP ($plat) 静态库已存在，跳过编译"
+      return 0
+    fi
+  fi
   log "配置 FreeRDP $FREERDP_TAG ($plat)"
   rm -rf "$bdir"
   cmake -S "$FREERDP_SRC" -B "$bdir" -G Xcode \
