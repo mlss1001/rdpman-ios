@@ -170,39 +170,22 @@ package_bridge() {
   done < "$DEPS_DIR/freerdp-libs-$plat.txt"
   libs+=("$openssl_prefix/lib/libssl.a" "$openssl_prefix/lib/libcrypto.a")
 
-  local fw="$out/RdpBridge.framework"
-  mkdir -p "$fw/Headers" "$fw/Modules"
-  libtool -static -o "$fw/RdpBridge" "$out/RdpBridge.o" "${libs[@]}"
-  cp "$BRIDGE_SRC/include/RdpBridge.h" "$fw/Headers/RdpBridge.h"
-  cat > "$fw/Modules/module.modulemap" <<'EOF'
-framework module RdpBridge {
-    umbrella header "RdpBridge.h"
+  lipo -info "$out/RdpBridge.o" || true
+  for lib in "${libs[@]}"; do
+    printf 'archive %s -> ' "$(basename "$lib")"
+    lipo -info "$lib" 2>&1 | head -1 || true
+  done
+
+  libtool -static -o "$out/libRdpBridge.a" "$out/RdpBridge.o" "${libs[@]}"
+  mkdir -p "$out/Headers"
+  cp "$BRIDGE_SRC/include/RdpBridge.h" "$out/Headers/RdpBridge.h"
+  cat > "$out/Headers/module.modulemap" <<'EOF'
+module RdpBridge {
+    header "RdpBridge.h"
     export *
-    module * { export * }
 }
 EOF
-  cat > "$fw/Info.plist" <<'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
-	<key>CFBundleIdentifier</key>
-	<string>com.rdpman.bridge</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>RdpBridge</string>
-	<key>CFBundlePackageType</key>
-	<string>FMWK</string>
-	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
-	<key>CFBundleVersion</key>
-	<string>1</string>
-</dict>
-</plist>
-EOF
+  echo "合并后:"; lipo -info "$out/libRdpBridge.a"
 }
 
 # ---------- 5. 组装 XCFramework ----------
@@ -219,7 +202,7 @@ log "生成 XCFramework"
 rm -rf "$OUT_DIR/RdpBridge.xcframework"
 XF_ARGS=()
 for plat in "${PLATFORMS[@]}"; do
-  XF_ARGS+=(-framework "$STAGE/$plat/RdpBridge.framework")
+  XF_ARGS+=(-library "$STAGE/$plat/libRdpBridge.a" -headers "$STAGE/$plat/Headers")
 done
 xcodebuild -create-xcframework "${XF_ARGS[@]}" -output "$OUT_DIR/RdpBridge.xcframework"
 

@@ -51,16 +51,17 @@ mkdir -p "$OUT_DIR" "$PROJECT_DIR/build"
 # ---------- 是否链接 FreeRDP ----------
 EXTRA=()
 USE_FREERDP=0
-if [ "$FORCE_MOCK" = "0" ] && [ "$SIMULATOR" = "0" ] && [ -d "Frameworks/RdpBridge.xcframework/ios-arm64/RdpBridge.framework" ]; then
+if [ "$FORCE_MOCK" = "0" ] && [ "$SIMULATOR" = "0" ] && [ -f "Frameworks/RdpBridge.xcframework/ios-arm64/libRdpBridge.a" ]; then
   USE_FREERDP=1
 fi
 
 if [ "$USE_FREERDP" = "1" ]; then
   echo ">> 使用 FreeRDP 内核 (Frameworks/RdpBridge.xcframework)"
+  BRIDGE_DIR="$PROJECT_DIR/Frameworks/RdpBridge.xcframework/ios-arm64"
   EXTRA+=(
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS=\$(inherited) RDPMAN_USE_FREERDP"
-    "FRAMEWORK_SEARCH_PATHS=\$(inherited) $PROJECT_DIR/Frameworks/RdpBridge.xcframework/ios-arm64"
-    "OTHER_LDFLAGS=\$(inherited) -framework RdpBridge -lz -liconv -lc++ -lbz2 -lresolv"
+    "HEADER_SEARCH_PATHS=\$(inherited) $BRIDGE_DIR/Headers"
+    "OTHER_LDFLAGS=\$(inherited) -L$BRIDGE_DIR -lRdpBridge -lz -liconv -lc++ -lbz2 -lresolv"
   )
 else
   echo ">> 未找到 RdpBridge.xcframework（或指定了 --mock），使用模拟内核构建"
