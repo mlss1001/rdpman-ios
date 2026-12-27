@@ -127,7 +127,7 @@ build_freerdp() {
     -DCMAKE_XCODE_ATTRIBUTE_IPHONEOS_DEPLOYMENT_TARGET="$DEPLOYMENT_TARGET"
 
   log "编译 FreeRDP ($plat)"
-  cmake --build "$bdir" --config Release -- -quiet || cmake --build "$bdir" --config Release
+  cmake --build "$bdir" --config Release
 
   find "$bdir" \( -name 'libfreerdp3.a' -o -name 'libwinpr3.a' -o -name 'libfreerdp-client3.a' \) \
     > "$DEPS_DIR/freerdp-libs-$plat.txt"
