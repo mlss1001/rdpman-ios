@@ -114,7 +114,7 @@ jobs:
       - name: Build unsigned IPA
         timeout-minutes: 12
         env:
-          CONFIGURATION: Debug
+          CONFIGURATION: Release
         run: |
           chmod +x scripts/*.sh
           ./scripts/build-ios.sh --unsigned
