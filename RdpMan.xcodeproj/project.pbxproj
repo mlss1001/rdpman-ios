@@ -124,21 +124,21 @@
 			path = RDP;
 			sourceTree = "<group>";
 		};
-		A11BB8D5DA7BAE09317E0EAB /* RDP/Bridge */ = {
+		A11BB8D5DA7BAE09317E0EAB /* Bridge */ = {
 			isa = PBXGroup;
 			children = (
 				CE2BB842D477617B621EC9D8,
 				83312F0B5B2776D40A93B61A,
 			);
-			path = RDP/Bridge;
+			path = Bridge;
 			sourceTree = "<group>";
 		};
-		83312F0B5B2776D40A93B61A /* RDP/Bridge/include */ = {
+		83312F0B5B2776D40A93B61A /* include */ = {
 			isa = PBXGroup;
 			children = (
 				3BC3B3EB7CB01934ABB48F57,
 			);
-			path = RDP/Bridge/include;
+			path = include;
 			sourceTree = "<group>";
 		};
 		CA35BB2A3A3C0BD363EDDD20 /* Store */ = {
@@ -177,7 +177,7 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		928C8758F1C76E5A8CD037DA /* Views/Session */ = {
+		928C8758F1C76E5A8CD037DA /* Session */ = {
 			isa = PBXGroup;
 			children = (
 				7D2871B8F8A24C496EDCD926,
@@ -186,7 +186,7 @@
 				D1AC1849CC56236393224174,
 				2D936695DE001819478FCD5D,
 			);
-			path = Views/Session;
+			path = Session;
 			sourceTree = "<group>";
 		};
 		423DF85ECD98A47B9ED507E4 /* RdpMan */ = {

@@ -143,7 +143,7 @@ def main():
 
     def emit_tree(node, prefix):
         gid = uid("group", prefix)
-        emit_group(gid, prefix.split("/")[-1] if "/" not in prefix else prefix)
+        emit_group(gid, prefix.split("/")[-1])
         for key in sorted(k for k in node.keys() if k != "__files__"):
             emit_tree(node[key], prefix + "/" + key)
 
