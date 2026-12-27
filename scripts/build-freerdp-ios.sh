@@ -83,7 +83,7 @@ build_openssl() {
   mkdir -p "$bdir"
   pushd "$bdir" >/dev/null
   if [ "$plat" = "SIMULATORARM64" ]; then
-    "$OPENSSL_SRC/Configure" "$target" no-shared no-dso no-async no-tests -arch arm64 \
+    "$OPENSSL_SRC/Configure" "$target" no-shared no-dso no-async no-tests \
       --prefix="$prefix" --openssldir="$prefix/ssl"
   else
     "$OPENSSL_SRC/Configure" "$target" no-shared no-dso no-async no-tests \

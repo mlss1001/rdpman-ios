@@ -24,6 +24,8 @@ jobs:
 
       - name: Build FreeRDP XCFramework (optional)
         if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
+        env:
+          BUILD_SIM: "0"
         run: |
           chmod +x scripts/*.sh
           RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
