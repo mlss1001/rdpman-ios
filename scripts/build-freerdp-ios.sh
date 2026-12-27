@@ -220,13 +220,49 @@ for plat in "${PLATFORMS[@]}"; do
   package_bridge "$plat"
 done
 
-log "生成 XCFramework"
+log "生成 RdpBridge.xcframework 目录"
+# 说明：FreeRDP 的 Apple Release 构建启用了 IPO（-flto=thin），静态库里会带 LLVM bitcode 对象，
+# `xcodebuild -create-xcframework` 会报 Unknown header: 0xb17c0de。这里直接按 XCFramework 的
+# 目录布局放好 arm64 切片（链接器能正常处理 LTO 对象），App 侧用路径直接链接。
 rm -rf "$OUT_DIR/RdpBridge.xcframework"
-XF_ARGS=()
 for plat in "${PLATFORMS[@]}"; do
-  XF_ARGS+=(-library "$STAGE/$plat/libRdpBridge.a" -headers "$STAGE/$plat/Headers")
+  case "$plat" in
+    OS64) slice="ios-arm64" ;;
+    *) slice="ios-arm64-simulator" ;;
+  esac
+  dst="$OUT_DIR/RdpBridge.xcframework/$slice"
+  mkdir -p "$dst"
+  cp "$STAGE/$plat/libRdpBridge.a" "$dst/libRdpBridge.a"
+  rm -rf "$dst/Headers"
+  cp -R "$STAGE/$plat/Headers" "$dst/Headers"
 done
-xcodebuild -create-xcframework "${XF_ARGS[@]}" -output "$OUT_DIR/RdpBridge.xcframework"
+cat > "$OUT_DIR/RdpBridge.xcframework/Info.plist" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AvailableLibraries</key>
+	<array>
+		<dict>
+			<key>HeadersPath</key>
+			<string>Headers</string>
+			<key>LibraryIdentifier</key>
+			<string>ios-arm64</string>
+			<key>LibraryPath</key>
+			<string>libRdpBridge.a</string>
+			<key>SupportedArchitectures</key>
+			<array><string>arm64</string></array>
+			<key>SupportedPlatform</key>
+			<string>ios</string>
+		</dict>
+	</array>
+	<key>CFBundlePackageType</key>
+	<string>XFWK</string>
+	<key>XCFrameworkFormatVersion</key>
+	<string>1.0</string>
+</dict>
+</plist>
+EOF
 
 echo
 echo "完成：$OUT_DIR/RdpBridge.xcframework"
