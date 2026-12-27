@@ -4,9 +4,34 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  # 第一个 job：编 OpenSSL + FreeRDP + RdpBridge → RdpBridge.xcframework（约 7-8 分钟）
+  freerdp:
+    if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
     runs-on: macos-15
-    timeout-minutes: 120
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build FreeRDP XCFramework
+        env:
+          BUILD_SIM: "0"
+        run: |
+          chmod +x scripts/*.sh
+          RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
+
+      - name: Upload RdpBridge XCFramework
+        uses: actions/upload-artifact@v4
+        with:
+          name: RdpBridge-xcframework
+          path: Frameworks
+          if-no-files-found: error
+
+  # 第二个 job：链接上面的 XCFramework 编 App → 未签名 IPA（约 4-6 分钟）
+  app:
+    needs: freerdp
+    if: ${{ always() && (needs.freerdp.result == 'success' || needs.freerdp.result == 'skipped') }}
+    runs-on: macos-15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -16,32 +41,16 @@ jobs:
       - name: Validate project (static)
         run: python3 scripts/validate_project.py
 
-      - name: Restore FreeRDP/OpenSSL build cache
-        if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
-        uses: actions/cache/restore@v4
+      - name: Download RdpBridge XCFramework
+        if: ${{ needs.freerdp.result == 'success' }}
+        uses: actions/download-artifact@v4
         with:
-          path: ${{ runner.temp }}/rdpman-deps
-          key: rdpman-deps-v1-${{ github.run_id }}
-          restore-keys: |
-            rdpman-deps-v1-
-
-      - name: Build FreeRDP XCFramework (optional)
-        if: ${{ vars.RDPMAN_BUILD_FREERDP == '1' }}
-        env:
-          BUILD_SIM: "0"
-        run: |
-          chmod +x scripts/*.sh
-          RDPMAN_DEPS_DIR="${{ runner.temp }}/rdpman-deps" ./scripts/build-freerdp-ios.sh
-
-      - name: Save FreeRDP/OpenSSL build cache
-        if: ${{ always() && vars.RDPMAN_BUILD_FREERDP == '1' }}
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: ${{ runner.temp }}/rdpman-deps
-          key: rdpman-deps-v1-${{ github.run_id }}
+          name: RdpBridge-xcframework
+          path: Frameworks
 
       - name: Build unsigned IPA
+        env:
+          CONFIGURATION: Debug
         run: |
           chmod +x scripts/*.sh
           ./scripts/build-ios.sh --unsigned
