@@ -26,6 +26,7 @@
 #include <freerdp/client.h>
 
 #include <winpr/crt.h>
+#include <winpr/interlocked.h>
 #include <winpr/synch.h>
 #include <winpr/thread.h>
 
@@ -73,8 +74,9 @@ static BOOL rdpm_begin_paint(rdpContext* context)
     rdpGdi* gdi = context->gdi;
     if (!gdi || !gdi->primary || !gdi->primary->hdc || !gdi->primary->hdc->hwnd)
         return TRUE;
-    if (gdi->primary->hdc->hwnd->invalid)
-        gdi->primary->hdc->hwnd->invalid->null = TRUE;
+    HGDI_RGN inv = gdi->primary->hdc->hwnd->invalid;
+    if (inv)
+        inv->null = TRUE;
     return TRUE;
 }
 
@@ -89,13 +91,13 @@ static BOOL rdpm_end_paint(rdpContext* context)
     int x = 0, y = 0, w = (int)gdi->width, h = (int)gdi->height;
     if (gdi->primary && gdi->primary->hdc && gdi->primary->hdc->hwnd &&
         gdi->primary->hdc->hwnd->invalid) {
-        RECTANGLE_16* inv = gdi->primary->hdc->hwnd->invalid;
+        HGDI_RGN inv = gdi->primary->hdc->hwnd->invalid;
         if (inv->null)
             return TRUE;
-        x = (int)inv->left;
-        y = (int)inv->top;
-        w = (int)inv->right - (int)inv->left;
-        h = (int)inv->bottom - (int)inv->top;
+        x = inv->x;
+        y = inv->y;
+        w = inv->w;
+        h = inv->h;
         inv->null = TRUE;
     }
 
@@ -340,7 +342,7 @@ int rdpm_session_start(rdpm_session* s, const char* host, int port, const char* 
     freerdp_settings_set_uint32(settings, FreeRDP_DesktopHeight, (UINT32)height);
     freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, (UINT32)(color_depth > 0 ? color_depth : 32));
     freerdp_settings_set_bool(settings, FreeRDP_IgnoreCertificate, ignore_certificate ? TRUE : FALSE);
-    freerdp_settings_set_bool(settings, FreeRDP_AutoReconnectActive, auto_reconnect ? TRUE : FALSE);
+    freerdp_settings_set_uint32(settings, FreeRDP_AutoReconnectMaxRetries, auto_reconnect ? 20 : 0);
 
     ResetEvent(s->stop_event);
     InterlockedExchange(&s->stop_requested, 0);
