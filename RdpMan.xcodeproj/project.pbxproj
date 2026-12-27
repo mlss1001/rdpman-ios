@@ -1,0 +1,431 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		351874F177E6F155FCB58787 /* RdpManApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1CF186229C3C00352B605BD /* RdpManApp.swift */; };
+		7E30DF7F3F7807871B47412E /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C667A487B896B9F0691ACA6 /* AppSettings.swift */; };
+		FD4E17B2C63F046DCA59FA6E /* ExpireDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B238F69B70BEB8A945DCE105 /* ExpireDate.swift */; };
+		909491254ED045516DBE5CEE /* ServerItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA8ADFB32A3598EA68FA843 /* ServerItem.swift */; };
+		855C373414FB004E0AE66C59 /* FreeRDPEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 040910D3B830B8B33992EF28 /* FreeRDPEngine.swift */; };
+		39444D63C2C040F8ECFBB72B /* KeyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 477765144FB153186DCC00F5 /* KeyMap.swift */; };
+		E037C346E767AF0DE2793E38 /* MockRdpEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4855A1BF03E8859C6A528737 /* MockRdpEngine.swift */; };
+		28FF861DB7278D68474BEE32 /* RdpTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40836F9D9F0343EAB7537527 /* RdpTypes.swift */; };
+		108A0DFCFCD7D6DDD0FC9271 /* CryptoBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD2885046A490B4E8381739 /* CryptoBox.swift */; };
+		0D5400E915318926616EEDD3 /* IniImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AFA93C2DE7F09C0F2C76425 /* IniImport.swift */; };
+		83789E757285EA080A1632C2 /* KeychainKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90D833371A91969DA8CC3320 /* KeychainKey.swift */; };
+		961F4DD85483266C9CB44F70 /* ServerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917BC98AB3FDF70F32EDA92F /* ServerStore.swift */; };
+		6EE70E3F3918E36E785E4D66 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 25A8BACD87126A0993F3F86E /* Assets.xcassets */; };
+		428E655CC5B7628DE0C36B52 /* ExpireReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81B4635B1CE046154442282 /* ExpireReminderView.swift */; };
+		BF25D2A749D25D122CF7D243 /* MasterPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7F73CF8E3CBCDBD3B2AE780 /* MasterPasswordView.swift */; };
+		E1D11D29FC28C87E448E56EA /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277526B4DA1B74997FD4E0F6 /* RootView.swift */; };
+		402926EB36E71801748B6658 /* ServerEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A7C5A5140097AF7BE940B0 /* ServerEditView.swift */; };
+		E61DDA37A5F0B9D36447C448 /* ServerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80318CE2B80F210A2547A81D /* ServerListView.swift */; };
+		DAC2F47CA29C410C8FACA1DA /* HardwareKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2871B8F8A24C496EDCD926 /* HardwareKeyboard.swift */; };
+		39F2F0E09548D7D338BFDC1B /* RdpScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA3684A6E643136A0A25F49 /* RdpScreenView.swift */; };
+		41C40A7B4A3113EBE7A21527 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 988688C54ADC67B74BE0F9F6 /* SessionView.swift */; };
+		4C8BBF7C19586627189E3EB1 /* SessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AC1849CC56236393224174 /* SessionViewModel.swift */; };
+		95666C78C4BEA2B43CC3FE68 /* SoftKeyboardProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D936695DE001819478FCD5D /* SoftKeyboardProxy.swift */; };
+		5C686CF405914FCB920B2B5F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD5328DABB09E0BF1A92267D /* SettingsView.swift */; };
+		476A9F936172B4B6CBF07E00 /* UnlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 989969A42F196BCCE5DC3674 /* UnlockView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		183034CDEDEE4904D83767F1 /* RdpMan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RdpMan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1CF186229C3C00352B605BD /* RdpManApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RdpManApp.swift; sourceTree = "<group>"; };
+		9C667A487B896B9F0691ACA6 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		B238F69B70BEB8A945DCE105 /* ExpireDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpireDate.swift; sourceTree = "<group>"; };
+		EAA8ADFB32A3598EA68FA843 /* ServerItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerItem.swift; sourceTree = "<group>"; };
+		CE2BB842D477617B621EC9D8 /* RdpBridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = RdpBridge.c; sourceTree = "<group>"; };
+		3BC3B3EB7CB01934ABB48F57 /* RdpBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RdpBridge.h; sourceTree = "<group>"; };
+		040910D3B830B8B33992EF28 /* FreeRDPEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreeRDPEngine.swift; sourceTree = "<group>"; };
+		477765144FB153186DCC00F5 /* KeyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMap.swift; sourceTree = "<group>"; };
+		4855A1BF03E8859C6A528737 /* MockRdpEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockRdpEngine.swift; sourceTree = "<group>"; };
+		40836F9D9F0343EAB7537527 /* RdpTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RdpTypes.swift; sourceTree = "<group>"; };
+		BBD2885046A490B4E8381739 /* CryptoBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoBox.swift; sourceTree = "<group>"; };
+		4AFA93C2DE7F09C0F2C76425 /* IniImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IniImport.swift; sourceTree = "<group>"; };
+		90D833371A91969DA8CC3320 /* KeychainKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainKey.swift; sourceTree = "<group>"; };
+		917BC98AB3FDF70F32EDA92F /* ServerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerStore.swift; sourceTree = "<group>"; };
+		25A8BACD87126A0993F3F86E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		73C5A228BAE33D4E4344E002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4621DAB8ABCDA64530EF4B11 /* RdpMan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RdpMan.entitlements; sourceTree = "<group>"; };
+		E81B4635B1CE046154442282 /* ExpireReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpireReminderView.swift; sourceTree = "<group>"; };
+		C7F73CF8E3CBCDBD3B2AE780 /* MasterPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterPasswordView.swift; sourceTree = "<group>"; };
+		277526B4DA1B74997FD4E0F6 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		C6A7C5A5140097AF7BE940B0 /* ServerEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerEditView.swift; sourceTree = "<group>"; };
+		80318CE2B80F210A2547A81D /* ServerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListView.swift; sourceTree = "<group>"; };
+		7D2871B8F8A24C496EDCD926 /* HardwareKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardwareKeyboard.swift; sourceTree = "<group>"; };
+		ABA3684A6E643136A0A25F49 /* RdpScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RdpScreenView.swift; sourceTree = "<group>"; };
+		988688C54ADC67B74BE0F9F6 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		D1AC1849CC56236393224174 /* SessionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionViewModel.swift; sourceTree = "<group>"; };
+		2D936695DE001819478FCD5D /* SoftKeyboardProxy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftKeyboardProxy.swift; sourceTree = "<group>"; };
+		AD5328DABB09E0BF1A92267D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		989969A42F196BCCE5DC3674 /* UnlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EA8594C83D82D703505DFABE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3E7FC767603F3C493AB1FAE6 = {
+			isa = PBXGroup;
+			children = (
+				423DF85ECD98A47B9ED507E4 /* RdpMan */,
+				8241ED42B56CC1DA7F726566 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8241ED42B56CC1DA7F726566 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				183034CDEDEE4904D83767F1 /* RdpMan.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		22EE43E5F9A80405E6DFEACD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E1CF186229C3C00352B605BD,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E495F927DDF1552C7E91BF64 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				9C667A487B896B9F0691ACA6,
+				B238F69B70BEB8A945DCE105,
+				EAA8ADFB32A3598EA68FA843,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AF9B30068E2662B4DA8DB695 /* RDP */ = {
+			isa = PBXGroup;
+			children = (
+				040910D3B830B8B33992EF28,
+				477765144FB153186DCC00F5,
+				4855A1BF03E8859C6A528737,
+				40836F9D9F0343EAB7537527,
+				A11BB8D5DA7BAE09317E0EAB,
+			);
+			path = RDP;
+			sourceTree = "<group>";
+		};
+		A11BB8D5DA7BAE09317E0EAB /* RDP/Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				CE2BB842D477617B621EC9D8,
+				83312F0B5B2776D40A93B61A,
+			);
+			path = RDP/Bridge;
+			sourceTree = "<group>";
+		};
+		83312F0B5B2776D40A93B61A /* RDP/Bridge/include */ = {
+			isa = PBXGroup;
+			children = (
+				3BC3B3EB7CB01934ABB48F57,
+			);
+			path = RDP/Bridge/include;
+			sourceTree = "<group>";
+		};
+		CA35BB2A3A3C0BD363EDDD20 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				BBD2885046A490B4E8381739,
+				4AFA93C2DE7F09C0F2C76425,
+				90D833371A91969DA8CC3320,
+				917BC98AB3FDF70F32EDA92F,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		C6F348BD6674BAB985AD5E32 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				25A8BACD87126A0993F3F86E,
+				73C5A228BAE33D4E4344E002,
+				4621DAB8ABCDA64530EF4B11,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		3CFFCE6CA245ADF5FC27600D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E81B4635B1CE046154442282,
+				C7F73CF8E3CBCDBD3B2AE780,
+				277526B4DA1B74997FD4E0F6,
+				C6A7C5A5140097AF7BE940B0,
+				80318CE2B80F210A2547A81D,
+				AD5328DABB09E0BF1A92267D,
+				989969A42F196BCCE5DC3674,
+				928C8758F1C76E5A8CD037DA,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		928C8758F1C76E5A8CD037DA /* Views/Session */ = {
+			isa = PBXGroup;
+			children = (
+				7D2871B8F8A24C496EDCD926,
+				ABA3684A6E643136A0A25F49,
+				988688C54ADC67B74BE0F9F6,
+				D1AC1849CC56236393224174,
+				2D936695DE001819478FCD5D,
+			);
+			path = Views/Session;
+			sourceTree = "<group>";
+		};
+		423DF85ECD98A47B9ED507E4 /* RdpMan */ = {
+			isa = PBXGroup;
+			children = (
+				22EE43E5F9A80405E6DFEACD,
+				E495F927DDF1552C7E91BF64,
+				AF9B30068E2662B4DA8DB695,
+				CA35BB2A3A3C0BD363EDDD20,
+				C6F348BD6674BAB985AD5E32,
+				3CFFCE6CA245ADF5FC27600D,
+			);
+			path = RdpMan;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		47205DF85AAF94AEBFACBCBF /* RdpMan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 710E4C902EAB327A675B770E /* Build configuration list for PBXNativeTarget "RdpMan" */;
+			buildPhases = (
+				80DAA310FC779194862C0D32 /* Sources */,
+				EA8594C83D82D703505DFABE /* Frameworks */,
+				16B6DB84760A9CCAF0F0E448 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RdpMan;
+			productName = RdpMan;
+			productReference = 183034CDEDEE4904D83767F1 /* RdpMan.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					47205DF85AAF94AEBFACBCBF = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = AC4D63F12EBBDCB32DFBA89F /* Build configuration list for PBXProject "RdpMan" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 3E7FC767603F3C493AB1FAE6;
+			productRefGroup = 8241ED42B56CC1DA7F726566 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				47205DF85AAF94AEBFACBCBF /* RdpMan */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		16B6DB84760A9CCAF0F0E448 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EE70E3F3918E36E785E4D66 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		80DAA310FC779194862C0D32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				351874F177E6F155FCB58787 /* RdpManApp.swift in Sources */,
+				7E30DF7F3F7807871B47412E /* AppSettings.swift in Sources */,
+				FD4E17B2C63F046DCA59FA6E /* ExpireDate.swift in Sources */,
+				909491254ED045516DBE5CEE /* ServerItem.swift in Sources */,
+				855C373414FB004E0AE66C59 /* FreeRDPEngine.swift in Sources */,
+				39444D63C2C040F8ECFBB72B /* KeyMap.swift in Sources */,
+				E037C346E767AF0DE2793E38 /* MockRdpEngine.swift in Sources */,
+				28FF861DB7278D68474BEE32 /* RdpTypes.swift in Sources */,
+				108A0DFCFCD7D6DDD0FC9271 /* CryptoBox.swift in Sources */,
+				0D5400E915318926616EEDD3 /* IniImport.swift in Sources */,
+				83789E757285EA080A1632C2 /* KeychainKey.swift in Sources */,
+				961F4DD85483266C9CB44F70 /* ServerStore.swift in Sources */,
+				428E655CC5B7628DE0C36B52 /* ExpireReminderView.swift in Sources */,
+				BF25D2A749D25D122CF7D243 /* MasterPasswordView.swift in Sources */,
+				E1D11D29FC28C87E448E56EA /* RootView.swift in Sources */,
+				402926EB36E71801748B6658 /* ServerEditView.swift in Sources */,
+				E61DDA37A5F0B9D36447C448 /* ServerListView.swift in Sources */,
+				DAC2F47CA29C410C8FACA1DA /* HardwareKeyboard.swift in Sources */,
+				39F2F0E09548D7D338BFDC1B /* RdpScreenView.swift in Sources */,
+				41C40A7B4A3113EBE7A21527 /* SessionView.swift in Sources */,
+				4C8BBF7C19586627189E3EB1 /* SessionViewModel.swift in Sources */,
+				95666C78C4BEA2B43CC3FE68 /* SoftKeyboardProxy.swift in Sources */,
+				5C686CF405914FCB920B2B5F /* SettingsView.swift in Sources */,
+				476A9F936172B4B6CBF07E00 /* UnlockView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		64709C05FD3E8D2FCB9AC2AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		03E09CFA6F3B6CA7574DF724 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E4F48ED8A0F37272F3B8ECE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "RdpMan/Support/RdpMan.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "RdpMan/Support/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rdpman.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E4931CEBE8F336DFB9CF52BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "RdpMan/Support/RdpMan.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "RdpMan/Support/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rdpman.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AC4D63F12EBBDCB32DFBA89F /* Build configuration list for PBXProject "RdpMan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64709C05FD3E8D2FCB9AC2AD /* Debug */,
+				03E09CFA6F3B6CA7574DF724 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		710E4C902EAB327A675B770E /* Build configuration list for PBXNativeTarget "RdpMan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E4F48ED8A0F37272F3B8ECE2 /* Debug */,
+				E4931CEBE8F336DFB9CF52BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
